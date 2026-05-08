@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 10px 0;
+            text-align: center;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+        nav {
+            background-color: #001a33;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: #00d9ff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #004080;
+            color: #ffffff;
+            text-shadow: 0 0 6px #ffffff;
+        }
+        .container {
+            display: flex;
+            height: calc(100vh - 50px);
+            justify-content: center;
+            align-items: center;
+        }
+        .form-container {
+            width: 100%;
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #004080;
+            background-color: #1c1c1c;
+            color: #e0e0e0;
+            border-radius: 5px;
+        }
+        .form-group label {
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        .btn-primary {
+            background-color: #004080;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #00d9ff;
+            color: black;
+            text-shadow: 0 0 6px #ffffff;
+        }
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background-color: #004080;
+            color: #00d9ff;
+        }
+        .alert-error {
+            background-color: #800000;
+            color: #ffcccc;
+        }
+       
+        
+
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        /* Dropdown link */
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #00d9ff;
+            padding: 14px 20px;
+            background-color: #001f3f;
+            cursor: pointer;
+        }
+
+        /* Change color when hovering over the dropdown button */
+        .dropdown:hover .dropbtn {
+            background-color: #004080;
+            color: rgb(249, 246, 246);
+        }
+
+        /* Dropdown content (hidden by default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Show dropdown content on hover */
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            flex-direction:column;
+        }
+
+        /* Hover effect for dropdown links */
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .form-containerr{
+            margin-left:10px;
+            width: 100%;
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+        }
+        a{
+            color:white;
+        }
+        .btn-delete {
+            background-color: #004080  !important;
+            
+            color: white !important;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            height:40px;
+        }
+        .btn-delete:hover {
+            background-color: #00d9ff !important;
+        }
+       
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard - Online Education Platform</h1>
+    </header>
+    <nav>
+        <a href="#" id="home-button">Home</a>
+        <a href="#" id="courses-button">Courses</a>
+        <div class="dropdown">
+            <button class="dropbtn">Students</button>
+            <div class="dropdown-content">
+                <a href="{% url 'student_registration' %}">add student</a>
+                <a href="{% url 'student_list' %}">Edit/Delete Student</a>
+              
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">Stafs</button>
+            <div class="dropdown-content">
+                <a href="{% url 'staf_registration' %}">add staf</a>
+                <a href="{% url 'staf_list' %}">Edit/Delete staf</a>
+              
+            </div>
+        </div>
+        <a href="books.html" id="Books">Books</a>
+        <a href="{% url 'front' %}">Logout</a>
+    </nav>
+</div>
+  
+    
+{% block content %}
+
+    
+    {% if messages %}
+        <div class="container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <table class="table mt-9" style="border: 2px solid white; color: white; margin-top:100px;margin-left:300px;width:900px;height:100px;">
+        <thead style="background-color: #333; color: white; border: 2px solid white;">
+            <tr>
+                <th style="border: 2px solid white;">Staf id</th>
+                <th style="border: 2px solid white;">Name</th>
+                <th style="border: 2px solid white;">Gender</th>
+                <th style="border: 2px solid white;">qualification</th>
+                <th style="border: 2px solid white;">Phone</th>
+                <th style="border: 2px solid white;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stafs in staf %}
+            <tr style="border: 2px solid white;">
+                <td style="border: 2px solid white;text-align:center;">{{ stafs.staf_id }}</td>
+                <td style="border: 2px solid white;text-align:center;">{{ stafs.name }}</td>
+                <td style="border: 2px solid white;text-align:center;">{{ stafs.get_gender_display }}</td>
+                <td style="border: 2px solid white;text-align:center;">{{ stafs.qualification }}</td>
+                <td style="border: 2px solid white;text-align:center;">{{ stafs.phone }}</td>
+                <td style="border: 2px solid white;text-align:center;">
+                    <a href="{% url 'edit_staf' stafs.staf_id %}" class="btn btn-primary btn-sm">Edit</a>
+                    <form method="POST" action="{% url 'delete_staf' stafs.staf_id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-delete" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                    
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center" style="border: 2px solid white;">No staf registered yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+</div>
+{% endblock %}

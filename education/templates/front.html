@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Echo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 10px 0;
+            text-align: center;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+        nav {
+            background-color: #001a33;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: #00d9ff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #004080;
+            color: #ffffff;
+            text-shadow: 0 0 6px #ffffff;
+        }
+        .container {
+            padding: 20px;
+        }
+        .section {
+            background-color: #1c1c1c;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .section h2 {
+            margin-bottom: 20px;
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+        .section p {
+            line-height: 1.5;
+            color: #e0e0e0;
+        }
+        .section ul {
+            margin: 10px 0 20px 20px;
+        }
+        .section img {
+            max-width: 4%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 10px 0;
+        }
+        .announcements {
+            position: relative;
+            overflow: hidden;
+            height: 200px; /* Set a fixed height for the announcement area */
+        }
+        .announcement-list {
+            position: absolute;
+            width: 100%;
+            animation: moveUp 10s linear infinite; /* Adjust duration as needed */
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+        .announcement-item {
+            padding: 10px;
+            border-bottom: 1px solid #004080;
+        }
+        .announcement-item:last-child {
+            border-bottom: none; /* Remove border for the last item */
+        }
+        .student-count {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #002233;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+        .count {
+            color: #00d9ff;
+            font-size: 24px;
+        }
+        .count span {
+            display: block;
+            font-size: 40px;
+            font-weight: bold;
+            animation: countAnimation 2s ease-in-out forwards;
+        }
+        @keyframes countAnimation {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section button {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-shadow: 0 0 6px #00d9ff;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .section button:hover {
+            background-color: #004080;
+            transform: scale(1.05);
+        }
+
+
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        /* Dropdown link */
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #00d9ff;
+            padding: 14px 20px;
+            background-color: #001f3f;
+            cursor: pointer;
+        }
+
+        /* Change color when hovering over the dropdown button */
+        .dropdown:hover .dropbtn {
+            background-color: #004080;
+            color: rgb(249, 246, 246);
+        }
+
+        /* Dropdown content (hidden by default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Show dropdown content on hover */
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            flex-direction:column;
+        }
+
+        /* Hover effect for dropdown links */
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Online Education Platform</h1>
+    </header>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Courses</a>
+        <div class="dropdown">
+            <button class="dropbtn">Login</button>
+            <div class="dropdown-content">
+                <a href="{% url 'admi_login' %}">Admin Login</a>
+                <a href="{% url 'staf_login' %}">Staff Login</a>
+                <a href="{% url 'student_login' %}">Student Login</a>
+            </div>
+        </div>
+        <a href="{% url 'about' %}">About</a>
+        <a href="#">Contact</a>
+    </nav>
+    <main class="container">
+        <div class="section">
+            <h2>Department of Computer Applications (BCA) Department</h2>
+            <img src="bca_department_image.jpg"  alt="BCA Department"> 
+            <p>The Bachelor of Computer Applications (BCA) program is designed to prepare students for a career in the IT industry. This three-year undergraduate degree focuses on providing a solid foundation in computer applications, programming languages, and software development.</p>
+            <p>Key Features of the BCA Department:</p>
+            <ul>
+                <li>Comprehensive curriculum covering programming, database management, web technologies, and software engineering.</li>
+                <li>Hands-on experience through labs and projects to enhance practical skills.</li>
+                <li>Opportunities for internships and industry exposure to bridge the gap between theoretical knowledge and real-world applications.</li>
+                <li>Experienced faculty members with industry experience and academic excellence.</li>
+                <li>Access to state-of-the-art laboratory facilities and resources.</li>
+            </ul>
+            <p>Join us to kickstart your journey in the world of technology and innovation!</p>
+            <h3>Your Future with a BCA Degree</h3>
+            <p>Graduating with a BCA degree opens numerous doors for your future. With technology continuing to evolve, the demand for skilled IT professionals is on the rise. Here’s how a BCA can shape your career:</p>
+            <ul>
+                <li>Career Opportunities: Graduates can pursue roles in software development, web development, database management, and systems analysis.</li>
+                <li>Higher Studies: Many students opt for further studies in fields like MCA (Master of Computer Applications), MBA (Master of Business Administration), or specialized IT courses.</li>
+                <li>Entrepreneurship: The skills acquired during the BCA program equip you to start your own tech-based business or consultancy.</li>
+                <li>Continuous Learning: The IT industry thrives on innovation, and a BCA degree encourages a mindset of lifelong learning and adaptation to new technologies.</li>
+            </ul>
+            <button>Learn More</button>
+        </div>
+        <div class="section">
+    <h2>Department of Masters Computer Applications (MCA)</h2>
+    <img src="mca_department_image.jpg" alt="MCA Department"> 
+    <p>The Master of Computer Applications (MCA) program is designed to prepare students for advanced careers in the IT industry. This three-year postgraduate degree focuses on providing a deep understanding of computer applications, software engineering, and IT management.</p>
+    <p>Key Features of the MCA Department:</p>
+    <ul>
+        <li>Advanced curriculum covering data structures, algorithms, database management, and network security.</li>
+        <li>Hands-on experience through labs, projects, and industry collaborations to enhance practical skills.</li>
+        <li>Opportunities for research and development to innovate and contribute to the IT field.</li>
+        <li>Experienced faculty members with significant industry and research experience.</li>
+        <li>Access to state-of-the-art laboratory facilities, research centers, and resources.</li>
+    </ul>
+    <p>Join us to elevate your expertise in the world of technology and innovation!</p>
+    <h3>Your Future with an MCA Degree</h3>
+    <p>Graduating with an MCA degree opens numerous doors for your future. With the continuous evolution of technology, the demand for advanced IT professionals is on the rise. Here’s how an MCA can shape your career:</p>
+    <ul>
+        <li>Career Opportunities: Graduates can pursue roles in software development, IT consultancy, systems analysis, and project management.</li>
+        <li>Higher Studies: Many students opt for further studies such as Ph.D. in Computer Science, specialized certifications, or advanced IT courses.</li>
+        <li>Entrepreneurship: The skills acquired during the MCA program equip you to start your own tech-based business or consultancy.</li>
+        <li>Continuous Learning: The IT industry thrives on innovation, and an MCA degree encourages a mindset of lifelong learning and adaptation to new technologies.</li>
+    </ul>
+    <button>Learn More</button>
+</div>
+
+
+        <div class="section">
+            <h2>Latest Announcements</h2>
+            <div class="announcements">
+                <div class="announcement-list">
+                    <div class="announcement-item">2024-04-01: New BCA specialization in Artificial Intelligence and Machine Learning announced.</div>
+                    <div class="announcement-item">2024-03-15: Join our upcoming webinar on "Career Opportunities in IT" - Register now!</div>
+                    <div class="announcement-item">2024-02-20: BCA Alumni Meet scheduled for March 10, 2024. All alumni are invited.</div>
+                    <div class="announcement-item">2024-02-01: Internship applications for the summer session are now open!</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" id="student-section">
+            <h2>Student Enrollment Counts</h2>
+            <div class="student-count">
+                <div class="count">
+                    <span id="year1Count">0</span>
+                    <p>Year 1</p>
+                </div>
+                <div class="count">
+                    <span id="year2Count">0</span>
+                    <p>Year 2</p>
+                </div>
+                <div class="count">
+                    <span id="year3Count">0</span>
+                    <p>Year 3</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        
+
+        
+    
+
+    <script>
+        let hasAnimated = false;
+
+        // Function to animate the counting of students
+        function animateCount(elementId, start, end, duration) {
+            let startTimestamp = null;
+
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentCount = Math.floor(progress * (end - start + 1)) + start;
+                document.getElementById(elementId).textContent = currentCount;
+
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            };
+
+            requestAnimationFrame(step);
+        }
+
+        // Function to check if the student section is in view
+        function isElementInViewport(el) {
+            const rect = el.getBoundingClientRect();
+            return (
+                rect.top >= 0 &&
+                rect.left >= 0 &&
+                rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
+                rect.right <= (window.innerWidth || document.documentElement.clientWidth)
+            );
+        }
+
+        // Event listener for scroll to trigger the count animation
+        window.addEventListener('scroll', () => {
+            const studentSection = document.getElementById('student-section');
+            if (isElementInViewport(studentSection) && !hasAnimated) {
+                hasAnimated = true; // Prevent multiple animations
+                animateCount('year1Count', 0, 120, 4000); // Year 1: 120 students
+                animateCount('year2Count', 0, 150, 4000); // Year 2: 150 students
+                animateCount('year3Count', 0, 100, 4000); // Year 3: 100 students
+            }
+        });
+    </script>
+    <footer>
+        <p align="center">&copy; 2024 ECHO. All rights reserved.</p>
+    </footer>
+</body>
+</html>

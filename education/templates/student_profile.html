@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - BCA Online Education Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 20px;
+            text-align: center;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        nav {
+            background-color: #001a33;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            color: #00d9ff;
+            text-decoration: none;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: #004080;
+            transform: scale(1.1);
+            text-shadow: 0 0 6px #ffffff;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background-color: #1c1c1c;
+            padding: 20px;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #004080;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-header img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+            box-shadow: 0 0 12px #00d9ff;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section h3 {
+            margin-top: 0;
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        .profile-section p {
+            margin: 8px 0;
+        }
+
+        .dropdown {
+            display: inline-block;
+        }
+
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #00d9ff;
+            padding: 14px 20px;
+            background-color: #001f3f;
+            cursor: pointer;
+        }
+
+        .dropdown:hover .dropbtn {
+            background-color: #004080;
+            color: white;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            z-index: 1;
+            border-radius: 5px;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Student Profile - BCA Online Education Platform</h1>
+    </header>
+    <nav>
+        <a href="#" onclick="showSection('dashboard')">Dashboard</a>
+        <a href="#" onclick="showSection('profile')">Profile</a>
+        <a href="#">Courses</a>
+        <a href="#">Assignments</a>
+        <a href="#">Grades</a>
+
+        <div class="dropdown">
+            <button class="dropbtn">Academics</button>
+            <div class="dropdown-content">
+                <a href="{% url 'result' %}">Result</a>
+                <a href="{% url 'syllabus' %}" >Syllabus</a> 
+                <a href="{% url 'timetable' %}">Time Table</a>
+            </div>
+        </div>
+
+        <a href="{% url 'front' %}">Logout</a>
+    </nav>
+
+    <main>
+        <div id="profile-card" class="profile-card">
+            <div class="profile-header">
+                <img src="{{ student.image.url }}" alt="Profile Picture">
+                <div>
+                    <h2>{{ student.name }}</h2>
+                    <p>BCA Student | {{ student.email }}</p>
+                </div>
+            </div>
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <p><strong>Roll No:</strong> {{ student.roll_no }}</p>
+                <p><strong>Gender:</strong> {{ student.get_gender_display }}</p>
+                <p><strong>University No:</strong> {{ student.univer_no }}</p>
+                <p><strong>Father's Name:</strong> {{ student.father_name }}</p>
+                <p><strong>Guardian No:</strong> {{ student.guardian_no }}</p>
+                <p><strong>Phone:</strong> {{ student.phone }}</p>
+                <p><strong>Duration:</strong> {{ student.get_duration }}</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showSection(section) {
+            const profileCard = document.getElementById('profile-card');
+            if (section === 'profile') {
+                profileCard.style.display = 'block';
+                profileCard.style.opacity = '1';
+            } else {
+                profileCard.style.opacity = '0';
+                setTimeout(() => { profileCard.style.display = 'none'; }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

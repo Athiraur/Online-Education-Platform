@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Management</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            text-align: center;
+            padding: 15px 0;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: #1c1c1c;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+        }
+        h2 {
+            color: #00d9ff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border: 1px solid #004080;
+            border-radius: 6px;
+            background-color: #1c1c1c;
+            color: #e0e0e0;
+        }
+        button {
+            width: 100%;
+            background-color: #004080;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #00d9ff;
+            color: #000;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #004080;
+            text-align: center;
+        }
+        th {
+            background-color: #001f3f;
+            color: #00d9ff;
+        }
+        tr:hover {
+            background-color: #2a2a2a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Assignment Management</h1>
+    </header>
+
+    <div class="container">
+        <h2>Add New Assignment</h2>
+        <form>
+            <label>Assignment Title:</label>
+            <input type="text" placeholder="Enter assignment title">
+
+            <label>Description:</label>
+            <textarea rows="4" placeholder="Enter assignment details"></textarea>
+
+            <label>Submission Date:</label>
+            <input type="date">
+
+            <label>Assigned To (Student Name):</label>
+            <input type="text" placeholder="Enter student name">
+
+            <button type="submit">Save Assignment</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Submission Date</th>
+                <th>Assigned To</th>
+            </tr>
+            <tr>
+                <td>Python Functions</td>
+                <td>Write programs using functions, *args, and **kwargs.</td>
+                <td>2025-10-10</td>
+                <td>Athira</td>
+            </tr>
+            <tr>
+                <td>Django Models</td>
+                <td>Create and connect models with MySQL database.</td>
+                <td>2025-10-12</td>
+                <td>Rahul</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

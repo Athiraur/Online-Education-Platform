@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 10px 0;
+            text-align: center;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+        nav {
+            background-color: #001a33;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        nav a {
+            float: left;
+            display: block;
+            color: #00d9ff;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        nav a:hover {
+            background-color: #004080;
+            color: #ffffff;
+            text-shadow: 0 0 6px #ffffff;
+        }
+        .container {
+            display: flex;
+            height: calc(100vh - 50px);
+            justify-content: center;
+            align-items: center;
+            
+        }
+        .form-container {
+            width: 100%;
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+           
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #004080;
+            background-color: #1c1c1c;
+            color: #e0e0e0;
+            border-radius: 5px;
+        }
+        .form-group label {
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        .btn-primary {
+            background-color: #004080;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #00d9ff;
+            color: black;
+            text-shadow: 0 0 6px #ffffff;
+        }
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        .alert-success {
+            background-color: #004080;
+            color: #00d9ff;
+        }
+        .alert-error {
+            background-color: #800000;
+            color: #ffcccc;
+        }
+    
+        
+
+
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+
+        /* Dropdown link */
+        .dropdown .dropbtn {
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #00d9ff;
+            padding: 14px 20px;
+            background-color: #001f3f;
+            cursor: pointer;
+        }
+
+        /* Change color when hovering over the dropdown button */
+        .dropdown:hover .dropbtn {
+            background-color: #004080;
+            color: rgb(249, 246, 246);
+        }
+
+        /* Dropdown content (hidden by default) */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            z-index: 1;
+        }
+
+        /* Links inside the dropdown */
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Show dropdown content on hover */
+        .dropdown:hover .dropdown-content {
+            display: flex;
+            flex-direction:column;
+        }
+
+        /* Hover effect for dropdown links */
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+        .form-containerr{
+            margin-left:10px;
+            width: 200%;
+            
+            background-color: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard - Online Education Platform</h1>
+    </header>
+    <nav>
+        <a href="#" id="home-button">Home</a>
+        <a href="#" id="courses-button">Courses</a>
+        <div class="dropdown">
+            <button class="dropbtn">Students</button>
+            <div class="dropdown-content">
+                <a href="{% url 'student_registration' %}">add student</a>
+                <a href="{% url 'student_list' %}">Edit/Delete Student</a>
+              
+            </div>
+        </div>
+        <div class="dropdown">
+            <button class="dropbtn">Stafs</button>
+            <div class="dropdown-content">
+                <a href="{% url 'staf_registration' %}">add staf</a>
+                <a href="{% url 'staf_list' %}">Edit/Delete staf</a>
+              
+            </div>
+        </div>
+        <a href="books.html" id="Books">Books</a>
+        <a href="{% url 'front' %}">Logout</a>
+    </nav>
+</div>
+    <div class="container">
+      
+
+
+        <div class="container">
+            <div class="form-container">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+        
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        {{ form.staf_id.label_tag }}
+                        {{ form.staf_id }}
+                    </div>
+        
+                    <div class="form-group">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.course.label_tag }}
+                        {{ form.course }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.department.label_tag }}
+                        {{ form.department }}
+                    </div>
+        
+                    <div class="form-group">
+                        {{ form.gender.label_tag }}
+                        {{ form.gender }}
+                    </div>
+        
+                   
+                    <div class="form-group">
+                        {{ form.email.label_tag }}
+                        {{ form.email }}
+                    </div>
+                
+             
+                    
+        
+                    <div class="form-group">
+                        {{ form.phone.label_tag }}
+                        {{ form.phone }}
+                    </div>
+        
+                    <div class="form-group">
+                        {{ form.qualification.label_tag }}
+                        {{ form.qualification }}
+                    </div>
+                    <div class="form-group">
+                        {{ form.address.label_tag }}
+                        {{ form.address }}
+                    </div>
+        
+                   
+        
+                    <button class="btn btn-primary" type="submit">REGISTER</button>
+                </form>
+          
+        </div>
+    </div>
+</div>
+<!-- Student Registration Form End -->
+
+<!-- Include jQuery and Select2 -->
+
+
+<!-- Additional JavaScript -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const courseSelect = document.getElementById('id_course');
+        const degreeInput = document.getElementById('id_degree');
+        const departmentInput = document.getElementById('id_department');
+
+        courseSelect.addEventListener('change', function() {
+            const courseId = this.value;
+            if (courseId) {
+                fetch(`/get-course-details/${courseId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        degreeInput.value = data.degree_name || '';
+                        departmentInput.value = data.department || '';
+                    })
+                    .catch(error => console.error('Error fetching course details:', error));
+            } else {
+                degreeInput.value = '';
+                departmentInput.value = '';
+            }
+        });
+    });
+</script>
+
+

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Profile - BCA Online Education Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        header {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 20px;
+            text-align: center;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        nav {
+            background-color: #001a33;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a, .dropbtn {
+            color: #00d9ff;
+            text-decoration: none;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav a:hover, .dropbtn:hover {
+            background-color: #004080;
+            transform: scale(1.1);
+            text-shadow: 0 0 6px #ffffff;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            display: inline-block;
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #333;
+            min-width: 160px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+            z-index: 1;
+            border-radius: 5px;
+        }
+
+        .dropdown-content a {
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #444;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        main {
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background-color: #1c1c1c;
+            padding: 20px;
+            width: 70%;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.7);
+            display: none;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #004080;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-header img {
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            margin-right: 20px;
+            box-shadow: 0 0 12px #00d9ff;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section h3 {
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        .profile-section p {
+            margin: 5px 0;
+        }
+
+        .button {
+            background-color: #001f3f;
+            color: #00d9ff;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            border: none;
+            text-shadow: 0 0 6px #00d9ff;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .button:hover {
+            background-color: #004080;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Staff Profile - BCA Online Education Platform</h1>
+    </header>
+    
+    <nav>
+        <a href="#" onclick="showSection('dashboard')">Home</a>
+        <a href="#" onclick="showSection('profile')">Profile</a>
+
+        
+
+       
+        <a href="{% url 'assignment' %}">Assignments</a>
+        <a href="#">Grades</a>
+        <a href="{% url 'front' %}">Logout</a>
+    </nav>
+
+    <main>
+        <!-- Profile Card -->
+        <div id="profile-card" class="profile-card">
+            <div class="profile-header">
+                <img src="{{ staf.image.url }}" alt="Profile Picture">
+                <div>
+                    <h2>{{ staf.name }}</h2>
+                    <p>Staff Member | {{ staf.email }}</p>
+                </div>
+            </div>
+            <div class="profile-section">
+                <h3>Personal Information</h3>
+                <p><strong>Staff ID:</strong> {{ staf.staff_id }}</p>
+                <p><strong>Name:</strong> {{ staf.name }}</p>
+                <p><strong>Gender:</strong> {{ staf.get_gender_display }}</p>
+                <p><strong>Address:</strong> {{ staf.address }}</p>
+                <p><strong>Qualification:</strong> {{ staf.qualification }}</p>
+                <p><strong>Email:</strong> {{ staf.email }}</p>
+                <p><strong>Phone:</strong> {{ staf.phone }}</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showSection(section) {
+            const profileCard = document.getElementById('profile-card');
+            profileCard.style.display = section === 'profile' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

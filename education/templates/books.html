@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .card {
+            width: 250px;
+            border: 1px solid #004080;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            background-color: #1c1c1c;
+        }
+
+        .card img {
+    width: 250px; /* Ensuring all images have the same width */
+    height: 350px; /* Fixed height to maintain consistency */
+    object-fit: cover; /* Ensures the images don't stretch */
+    border-bottom: 1px solid #004080;
+         }
+
+
+        
+
+        .card-body {
+            padding: 16px;
+        }
+
+        .card-body h3 {
+            font-size: 18px;
+            margin: 0;
+            color: #00d9ff;
+            text-shadow: 0 0 8px #00d9ff;
+        }
+
+        .card-body p {
+            font-size: 14px;
+            color: #a0a0a0;
+            margin: 8px 0;
+        }
+
+        .card-body .author {
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        .btn-buy {
+            display: inline-block;
+            padding: 10px 16px;
+            background-color: #001f3f;
+            color: #00d9ff;
+            text-align: center;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 12px;
+            text-shadow: 0 0 6px #00d9ff;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            background-color: #004080;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                width: 100%;
+            }
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    
+
+
+    <div class="card">
+        <img src="Ecommerce.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Electronic commerce </h3>
+            <p class="author">Pete Loshin and Jhon vacca</p>
+            
+            <a href="Ecommerce .pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Data-Communications-and-Networking.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Book Title Here</h3>
+            <p class="author">Behrouz A. Forouzan</p>
+            
+            <a href="Data-Communications-and-Networking-By-Behrouz-A.Forouzan (2) (1).pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="Database system using oracle.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Data System Oracle</h3>
+            <p class="author">Milesh Shah</p>
+            
+            <a href="Database system using oracle.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="Java_The_Complete_Reference_11th_edition.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Java</h3>
+            <p class="author">Herbert Schildt</p>
+            
+            <a href="Java_The_Complete_Reference_11th_edition.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="Web Technology.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Java</h3>
+            <p class="author">Herbert Schildt</p>
+            
+            <a href="Web Technology.jpg" class="btn-buy">Download</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <img src="c program.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>C-Programing</h3>
+            <p class="author">Barry Boehm</p>
+            <p></p>
+            <a href="c-language.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="c++.jpg " alt="Book Cover">
+        <div class="card-body">
+            <h3>C++ programing</h3>
+            <p class="author">Bjarne Stroustrup</p>
+            <p></p>
+            <a href="C++.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="python.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Python learning</h3>
+            <p class="author">Mark Lutz</p>
+            <p></p>
+            <a href="Learning Python, 4th Edition.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+    <div class="card">
+        <img src="cybok.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Cyber-Security</h3>
+            <p class="author">Sir Edmund Burton</p>
+            <p></p>
+            <a href="CyBOK-version-1.0.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Digital design.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Digital-Design</h3>
+            <p class="author">M. Morris Mano</p>
+            <p></p>
+            <a href="Digital design_Morris Mano_5th edition.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="vb.netguide.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Complete Guide To VB.NET</h3>
+            <p class="author">Jeffry R. Shaprio</p>
+            
+            <a href="vb.net guide.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Software Project Management1.jpg" alt="Book Cover">
+        <div class="card-body">
+            <h3>Software Project Management</h3>
+            <p class="author">Barry Boehm</p>
+            <p></p>
+            <a href="Software Project Management.pdf" class="btn-buy">Download</a>
+        </div>
+    </div>
+</body>
+</html>

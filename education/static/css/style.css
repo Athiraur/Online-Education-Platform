@@ -1,0 +1,130 @@
+html {
+    scroll-behavior: smooth; /* Enable smooth scrolling */
+    font-size: 62.5%; /* Set base font size for easier rem calculations */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+    scroll-padding-top: 6rem; /* Adjust scroll padding for anchor links */
+    background: #eeeeee;
+}
+
+:root {
+    --width-1: 1200px; /* Define a custom width variable for consistency */
+}
+
+
+
+.sign-in {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Adjust for exact centering */
+    flex-direction: column;
+    background-color: #848181;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1); /* Add subtle shadow */
+    padding: 2rem 5%;
+    border-radius: 10px;
+    
+}
+
+.sign-in-container {
+    display: flex;
+    flex-direction: row; /* Stack the sections horizontally */
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.container div {
+    cursor: pointer;
+    padding: 1rem 2rem;
+    background-color: #848181;
+    border-radius: 10px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    margin: 5px 0;
+    width: 100%; /* Make the divs span the container width */
+}
+
+.container div:hover {
+    background-color: #484848;
+    color: #eeeeee;
+}
+
+.sign-in-forms .form {
+    display: none;
+    margin-top: 2rem;
+}
+
+.sign-in-forms input {
+    padding: 10px;
+    margin: 10px 10px;
+    border-radius: 5px;
+    width: 94%;
+}
+
+.student-sign-in, .staff-sign-in, .admin-sign-in {
+    width: 760px;
+    background-color: #f3f3f3;
+    border-radius: 10px;
+}
+
+.active {
+    background-color: #000000;
+    color: #fff;
+}
+
+div {
+    padding: 10px;
+    align-items: center;
+    
+    
+}
+
+.student, .staff, .admin {
+    background-color: #848181;
+
+    border-radius: 10px;
+    margin: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 90px;
+    padding-right: 90px;
+    text-align: center;
+    cursor: pointer;  /* Make it clickable */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.student:hover, .staff:hover, .admin:hover {
+    background-color: #848181;
+    color: #eeeeee;
+}
+
+.student.active, .staff.active, .admin.active {
+    background-color: #000000;
+    color: #fff;
+}
+button {
+    padding: 10px 20px;
+    margin-top: 10px;
+    background-color: #484848;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.6rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+button:active {
+    background-color: #000;
+    transform: translateY(0);
+}
+
+
+
+
